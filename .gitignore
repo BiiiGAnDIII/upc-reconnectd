@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local credentials and runtime state
+account.json
+mail.json
+*.dat
+settings.json
+*.log
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Private key containers must never be committed
+*.key
+*.pem
+*.p12
+*.pfx

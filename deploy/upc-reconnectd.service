@@ -1,0 +1,41 @@
+[Unit]
+Description=UPC (East China) campus-network reconnection service
+Documentation=file:/opt/upc-reconnectd/README.md
+Wants=network-online.target
+After=network-online.target NetworkManager.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+DynamicUser=yes
+Environment=PYTHONPATH=/opt/upc-reconnectd/src
+LoadCredential=account.json:/etc/upc-reconnectd/account.json
+ExecStart=/usr/bin/python3 -m upc_reconnectd daemon --credentials %d/account.json --interval 300 --retry-base 30 --confirm-delay 10 --max-backoff 300 --max-login-attempts 3
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=10
+UMask=0077
+
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectHostname=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RemoveIPC=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target
